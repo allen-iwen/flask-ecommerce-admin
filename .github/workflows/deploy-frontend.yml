@@ -34,6 +34,10 @@ jobs:
         run: |
           yarn build
 
+      - name: Create 404.html for SPA history fallback
+        run: |
+          cp "vue_shop(前端)/vue_shop/dist/index.html" "vue_shop(前端)/vue_shop/dist/404.html"
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
